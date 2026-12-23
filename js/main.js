@@ -475,14 +475,15 @@ const hireButton = document.getElementById('hireButton');
 
 // Note: x/y are intentionally left out here — the magnetic-pull interaction
 // (see "UI Interactions" above) owns those on this element.
+// Size comes from CSS (it differs on phones), so only colours and the
+// border animate here. On leave the label returns to its original light
+// colour; it used to turn dark after the first hover.
 hireButton.addEventListener('mouseenter', () => {
     gsap.to(hireButton, {
         backgroundColor: "var(--font)",
         borderColor: "var(--highlightCol)",
         color: isSlidLeft ? "var(--font)": "var(--highlightCol)",
         border: "4px solid var(--font)",
-        width: '15vw',
-        height: '15vw',
         duration: 0.2,
         ease: "power1.inOut"
     });
@@ -491,11 +492,14 @@ hireButton.addEventListener('mouseenter', () => {
 hireButton.addEventListener('mouseleave', () => {
     gsap.to(hireButton, {
         backgroundColor: isSlidLeft ? "var(--font)" : "var(--highlightCol)",
-        color: isSlidLeft ? "var(--highlightCol)": "var(--font)",
-        border: isSlidLeft ? "2px var(--font) solid" : "2px var(--font) solid",
-        width: '15vw',
-        height: '15vw',
+        color: "var(--backGrountCol)",
+        border: "2px var(--font) solid",
         duration: 0.2,
         ease: "power1.inOut"
     });
+});
+
+// "Hire Me now" opens an email, like the EMAIL link below it.
+hireButton.addEventListener('click', () => {
+    window.location.href = "mailto:tamaldas.personal@gmail.com";
 });

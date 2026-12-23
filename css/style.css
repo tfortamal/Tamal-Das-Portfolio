@@ -28,14 +28,21 @@
 @font-face {
     font-family: "Anton";
     src: url("../assets/fonts/Anton-Regular.ttf");
+    font-display: swap;
 }
 @font-face {
     font-family: "Dream";
     src: url("../assets/fonts/Dream.ttf");
+    font-display: swap;
 }
+/* Inter.ttf is a variable font (wght 100-900, opsz 14-32). Declaring the
+   weight range lets the browser use the real 500/600 weights instead of
+   faking bold from the 400 instance, which smeared every heading. */
 @font-face {
     font-family: "inter";
     src: url("../assets/fonts/Inter.ttf");
+    font-weight: 100 900;
+    font-display: swap;
 }
 
 *{
@@ -51,6 +58,22 @@ html, body{
     background-color: var(--backGrountCol);
     color: var(--font);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+}
+
+::selection{
+    background: var(--highlightCol);
+    color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible{
+    outline: 2px solid var(--highlightCol);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
 }
 
 /* ===== Full-viewport panels ===== */
@@ -200,6 +223,10 @@ section{
 .subNav a{
     color: var(--font);
     text-decoration: none;
+    transition: color 180ms ease;
+}
+.subNav a:hover{
+    color: var(--highlightCol);
 }
 
 /* ===== Cursor grid square (Landing effect) ===== */
@@ -287,15 +314,34 @@ section{
     margin: 5vh;
 }
 
-/* Laptops/desktops: the big headline is taller than a laptop screen,
-   so pin the hint to the bottom and move it right of the headline's
-   widest line (and left of the fixed Download CV button). */
+/* Laptops/desktops: pin the hint to the bottom, right of the headline's
+   widest line (and left of the fixed Download CV button). The headline
+   is sized by the screen's height as well as its width and allowed a
+   wider measure (5 lines instead of 7), so all of it fits on the first
+   screen of a laptop instead of "pixels" being cut off at the bottom. */
 @media (min-width: 901px){
+    .landingHeadline{
+        font-size: clamp(4.5rem, min(10vw, 16vh), 10rem);
+        max-width: 12ch;   /* "I help machines" fits (11ch); "the" wraps down to "the pixels" */
+        margin-top: max(5vh, 4.5rem);
+    }
     .landingCenterHint{
         align-self: end;
         justify-self: end;
         height: auto;
         margin: 0 max(16vw, 12rem) 6vh 0;
+    }
+}
+
+/* Tablets: keep the hint clear of the headline's last line. */
+@media (min-width: 451px) and (max-width: 900px){
+    .landingHeadline{
+        font-size: clamp(3.5rem, min(10vw, 9.5vh), 10rem);
+    }
+    .landingCenterHint{
+        align-self: end;
+        height: auto;
+        margin: 0 auto 10vh auto;
     }
 }
 
@@ -374,10 +420,15 @@ section{
     width: 100%;
     aspect-ratio: 3 / 4;
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: var(--radius-panel);
     overflow: hidden;
     will-change: transform;
+    background-color: #111111;
+    /* Hairline edge + soft lift instead of a white border that vanished
+       against the light page. */
+    box-shadow:
+        0 0 0 1px rgba(25, 25, 25, 0.06),
+        0 22px 44px -24px rgba(25, 25, 25, 0.45);
 }
 
 /* Thin light-catching edge along the top of the card. */
@@ -407,22 +458,20 @@ section{
     filter: contrast(1.05);
 }
 
-/* Masked frost: fully blurred + darkened at the bottom (behind the text),
-   fading to no effect just past the card's midpoint so more of the photo
-   reads clearly up top. */
+/* Soft overall shade toward the bottom of the photo. The frosted glass
+   itself now lives on .projectInfo::before (below), so it always covers
+   exactly the text block, however many lines the title and details
+   wrap to. Before, it was a fixed gradient that stopped at mid-card, and
+   titles often sat on the unblurred, busy part of the photo. */
 .projectMedia::after{
     content: "";
     position: absolute;
     inset: 0;
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
     background: linear-gradient(to top,
-        rgba(10, 10, 10, 0.9) 0%,
-        rgba(10, 10, 10, 0.65) 18%,
-        rgba(10, 10, 10, 0.25) 35%,
-        transparent 55%);
-    -webkit-mask-image: linear-gradient(to top, black 0%, black 28%, transparent 55%);
-    mask-image: linear-gradient(to top, black 0%, black 28%, transparent 55%);
+        rgba(10, 10, 10, 0.35) 0%,
+        rgba(10, 10, 10, 0.12) 45%,
+        transparent 70%);
+    pointer-events: none;
 }
 
 .projectInfo{
@@ -433,9 +482,32 @@ section{
     z-index: 2;
     display: grid;
     grid-template-rows: auto 1fr;
-    padding: 1.75rem 1.5rem 1.5rem 1.5rem;
-    gap: 1.25rem;
+    padding: 1.5rem 1.4rem 1.4rem 1.4rem;
+    gap: 1rem;
     color: #ffffff;
+    isolation: isolate;
+}
+
+/* Masked frost: fully blurred + darkened behind the text, fading out a
+   little above the title so the photo above stays clear. */
+.projectInfo::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: -4.5rem;
+    z-index: -1;
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    background: linear-gradient(to top,
+        rgba(10, 10, 10, 0.86) 0%,
+        rgba(10, 10, 10, 0.72) 55%,
+        rgba(10, 10, 10, 0.35) 82%,
+        rgba(10, 10, 10, 0) 100%);
+    -webkit-mask-image: linear-gradient(to top, black 0%, black 72%, transparent 100%);
+    mask-image: linear-gradient(to top, black 0%, black 72%, transparent 100%);
+    pointer-events: none;
 }
 
 .projectTitle{
@@ -445,56 +517,68 @@ section{
 .projectHeadline{
     font-family: "inter";
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
     margin: 0;
     color: #ffffff;
-    font-size: 2.25rem;
-    font-size: clamp(1.75rem, 2.2vw, 2.5rem);
+    font-size: 1.75rem;
+    font-size: clamp(1.45rem, 1.75vw, 2rem);
+    text-wrap: balance;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.3);
 }
 
+/* Details stacked, with the link on its own row: the old side-by-side
+   layout squeezed every value into a narrow column, so most wrapped to
+   two or three lines. */
 .projectBottom{
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
     align-items: end;
-    padding-top: 1.25rem;
-    border-top: 0.0625rem solid rgba(255, 255, 255, 0.25);
+    padding-top: 1rem;
+    border-top: 0.0625rem solid rgba(255, 255, 255, 0.18);
 }
 
 .projectMeta{
     display: grid;
-    gap: 1rem;
+    gap: 0.7rem;
 }
 
 .metaLabel {
     font-family: "inter";
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.2rem;
 }
 
 .metaValue {
     font-family: "inter";
-    font-weight: 600;
-    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.96);
 }
 
 .projectView{
-    justify-self: end;
+    justify-self: start;
     align-self: end;
 }
 
 .projectLink{
     font-family: "inter";
-    font-size: 1rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--highlightCol);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.5);
+    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.35);
     padding-bottom: 0.25rem;
+    transition: border-color 180ms ease;
 }
 
 .projectLink:hover{
@@ -522,6 +606,7 @@ section{
     background: rgba(255, 255, 255, 0.92);
     color: var(--font);
     border: 0.0625rem solid var(--hairline);
+    box-shadow: 0 8px 24px -12px rgba(25, 25, 25, 0.35);
 
     font-family: "inter";
     font-size: 0.95rem;
@@ -571,7 +656,7 @@ section{
 
     .projectInfo{
         padding: 1.25rem;
-        gap: 1.1rem;
+        gap: 1rem;
     }
 
     .projectBottom{
@@ -581,6 +666,16 @@ section{
 
     .projectView{
         justify-self: start;
+    }
+}
+
+/* Tablets: two columns of cards. A single full-width 3:4 card was taller
+   than the screen, so no card could ever be seen whole. */
+@media (min-width: 451px) and (max-width: 900px){
+    .projectShowcase{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        padding: 0 5vw 8vh 5vw;
     }
 }
 
@@ -604,7 +699,11 @@ section{
     .workTitleContainer{
         min-height: 0;
         flex: 0 0 auto;
-        padding: 4vh 6vw 2vh 6vw;
+        padding: 3.5vh 6vw 2vh 6vw;
+    }
+
+    .workSectionTitle{
+        font-size: clamp(3rem, 5.5vw, 5.5rem);
     }
 
     .projectShowcase{
@@ -613,16 +712,24 @@ section{
         display: flex;
         flex-wrap: nowrap;
         align-items: flex-start;
-        gap: 2rem;
+        gap: 2.25rem;
         /* Large left offset: the track starts with nothing visible yet,
            so the first card scrolls in from off-screen right rather than
-           already sitting partway into view. */
-        padding: 0 6vw 2vh 100vw;
+           already sitting partway into view. Bottom padding keeps the
+           lower cards clear of the fixed Download CV button. */
+        padding: 0 6vw 6.25rem 100vw;
     }
 
+    /* Cards are sized from the screen height, not the width: at a fixed
+       26rem width they filled the whole track, so the zigzag almost
+       disappeared and the lower cards ran under the Download CV button
+       and the bottom of the screen. 4:5 gives the text a wider measure. */
     [class^="projectCard"]{
         flex: 0 0 auto;
-        width: min(32vw, 26rem);
+        width: auto;
+        height: min(40rem, calc((100vh - 15.5rem) * 0.86));
+        height: min(40rem, calc((100dvh - 15.5rem) * 0.86));
+        aspect-ratio: 4 / 5;
     }
 
     /* Zigzag/bento rhythm: odd cards sit top, even cards sit bottom, so
@@ -680,6 +787,32 @@ section{
     line-height: 1.35;
 }
 
+/* Skills as a grid instead of an 18-row single column that took two
+   screens to scroll past. Each item carries its own hairline, so the
+   separate <hr> dividers are hidden here. */
+.skills{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 2.5rem;
+}
+.skills #skillHR{
+    display: none;
+}
+.skill{
+    padding: 0.95rem 0;
+    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.16);
+}
+.skill p{
+    color: rgba(255, 255, 255, 0.92);
+}
+@media (max-width: 900px){
+    .skills{ grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.75rem; }
+}
+@media (max-width: 600px){
+    .skills{ grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+    .skill p{ font-size: 0.98rem; }
+}
+
 /* Skills list dividers */
 #skillHR,
 .experiences hr,
@@ -715,28 +848,35 @@ section{
     text-align: center;
     justify-content: center;
 }
+/* Sized by height AND width: at 30vh alone, "TOGETHER" ran off the right
+   edge of tablets and covered the contact links. */
 .contactTitle{
     font-family: "Anton";
     text-transform: uppercase;
-    font-size: 30vh;
-    line-height: 27vh;
+    font-size: min(30vh, 19vw);
+    line-height: 0.9;
 }
+/* Centred on the section (the seam between the two title lines) with a
+   readable label; it used to sit at fixed vw/vh offsets with 1vw text,
+   which was about 4px tall on a phone. */
 .hireButton{
     background-color: var(--highlightCol);
     color: var(--backGrountCol);
     border: 2px var(--font) solid;
-    width: 15vw;
-    height: 15vw;
+    width: clamp(6.5rem, 15vw, 15rem);
+    height: clamp(6.5rem, 15vw, 15rem);
     text-align: center;
     border-radius: 50%;
     position: absolute;
-    top: 35vh;
-    left: 42vw;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     text-transform: uppercase;
     font-family: "Dream";
-    font-size: 1vw;
+    font-size: clamp(0.75rem, 1.05vw, 1.1rem);
+    letter-spacing: 0.06em;
     font-weight: 700;
-    transition: all 250ms ease-out;
+    transition: background-color 250ms ease-out, color 250ms ease-out, border 250ms ease-out;
     cursor: pointer;
 }
 .contactInfos{
@@ -744,18 +884,27 @@ section{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr;
-    /* background-color: darkhighlightCol; */
     align-items: center;
     position: absolute;
-    top: 85vh;
-    padding: 1vh;
-    font-weight: 200;
+    bottom: max(8vh, 6.5rem);   /* stays above the floating Download CV button */
+    padding: 1vh 6vw;
     font-family: "inter";
 }
 .info a{
-    color: var(--font);
+    color: var(--inkSecondary);
     text-decoration: none;
     font-family: "inter";
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-bottom: 0.2rem;
+    border-bottom: 0.0625rem solid transparent;
+    transition: color 180ms ease, border-color 180ms ease;
+}
+.info a:hover{
+    color: var(--highlightCol);
+    border-bottom-color: var(--highlightCol);
 }
 
 
@@ -790,6 +939,8 @@ section{
 .experience p:last-child,
 .education p:last-child{
     color: rgba(255, 255, 255, 0.6);
+    white-space: nowrap;           /* dates no longer break as "June / 2026" on phones */
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 450px){
@@ -843,33 +994,25 @@ section{
   }
 
   .projectInfo{
-    padding: 1rem;
-    gap: 1rem;
+    padding: 1.1rem;
+    gap: 0.9rem;
   }
 
   .projectHeadline{
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
   }
-  .contactTitle{
-        font-family: "Anton";
-        text-transform: uppercase;
-        font-size: 10vh;
-        line-height: 9.5vh;
-    }
-    .hireButton{
-        background-color: var(--highlightCol);
-        color: var(--backGrountCol);
-        border: 2px var(--font) solid;
-        width: 20vw;
-        height: 20vw;
-        text-align: center;
-        border-radius: 50%;
-        position: absolute;
-        top: 45vh;
-        left: 42vw;
-        text-transform: uppercase;
-        font-family: "Dream";
-        font-size: 1vw;
-        font-weight: 700;
-    }
+
+  .metaValue{
+    font-size: 0.88rem;
+  }
+
+  /* Contact: keep the links above the floating Download CV button */
+  .contactInfos{
+    bottom: 5.5rem;
+    padding: 1vh 4vw;
+  }
+  .info a{
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
 }
