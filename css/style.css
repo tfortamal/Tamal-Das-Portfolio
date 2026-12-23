@@ -287,6 +287,18 @@ section{
     margin: 5vh;
 }
 
+/* Laptops/desktops: the big headline is taller than a laptop screen,
+   so pin the hint to the bottom and move it right of the headline's
+   widest line (and left of the fixed Download CV button). */
+@media (min-width: 901px){
+    .landingCenterHint{
+        align-self: end;
+        justify-self: end;
+        height: auto;
+        margin: 0 max(16vw, 12rem) 6vh 0;
+    }
+}
+
 .scrollIcon{
     width: var(--inline-icon-size);   /* adjust size here */
     height: var(--inline-icon-size);
