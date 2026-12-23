@@ -9,3 +9,4 @@ Project card photos from [Unsplash](https://unsplash.com) (Unsplash License):
 - Manufacturing Quality Copilot: cleanroom by [Toon Lambrechts](https://unsplash.com/photos/RkG7wp75b48)
 - PCB Defect Detection in C++: circuit board by [Umberto](https://unsplash.com/photos/jXd2FSvcRr8)
 - Multi-Venue Sales & Revenue Forecasting: cocktails on a bar by [Ambitious Studio* | Rick Barrett](https://unsplash.com/photos/tegJMF_DdXU)
+- Packaging Defect Inspection: bottle-filling line by [Mina Rad](https://unsplash.com/photos/GiuvVfcNFzY)
