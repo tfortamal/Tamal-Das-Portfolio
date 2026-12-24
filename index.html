@@ -7,15 +7,19 @@
     <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#FAFAFA">
     <script>
         /* Loading screen: hide the page until fonts and images are in. Failsafe:
            if loader.js never runs (blocked script), the page shows after 12 s. */
         document.documentElement.classList.add("is-loading");
+        /* Safari tints the status bar with theme-color: black while the
+           loader shows, the page colour afterwards (loader.js resets it). */
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
         setTimeout(function () {
             var h = document.documentElement;
             if (h.classList.contains("is-loading")) {
                 h.classList.remove("is-loading");
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", "#FAFAFA");
                 var l = document.getElementById("loader");
                 if (l) l.remove();
             }
@@ -25,15 +29,15 @@
 </head>
 <body>
     <!-- Loading screen (js/loader.js): a segmented orange bar fills as fonts and
-         images arrive while a giant wordmark rises; then the black screen wipes
-         up and the orange dot flies into the menu ball. -->
+         images arrive while giant initials slide in from the right; then the
+         black screen wipes off to the left and the orange dot flies into the menu ball. -->
     <div class="loader" id="loader" aria-hidden="true">
         <div class="loaderInner">
             <div class="loaderTop">
                 <div class="loaderBar" id="loaderBar"></div>
                 <p class="loaderCount"><span id="loaderNum">0</span>%</p>
             </div>
-            <div class="loaderMark" id="loaderMark"><span class="loaderWord" id="loaderWord">TAMAL</span><span class="loaderMarkDot" id="loaderMarkDot"></span></div>
+            <div class="loaderMark" id="loaderMark"><span class="loaderWord" id="loaderWord">TD</span><span class="loaderMarkDot" id="loaderMarkDot"></span></div>
         </div>
     </div>
     <span class="loaderDot" id="loaderDot" aria-hidden="true"></span>

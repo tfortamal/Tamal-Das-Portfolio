@@ -1014,8 +1014,9 @@ section{
 
 /* ===== Loading screen (js/loader.js) =====
    Black stage. A segmented orange bar runs across the top with a counter;
-   a giant wordmark rises from the bottom edge. On exit the bar clears, the
-   letters lift away, the black stage wipes up and the orange dot flies into
+   giant initials slide in from the right. On exit the bar clears, the
+   letters slide out to the left, the black stage wipes off to the left and
+   the orange dot flies into
    the menu ball (inspired by the Walbi intro on Awwwards). Flat colour
    only: no glows, no shadows.
    Notched phones: the black covers the whole screen (viewport-fit=cover,
@@ -1026,6 +1027,12 @@ html.is-loading,
 html.is-loading body{
     overflow: hidden;
     background-color: #000000;
+}
+/* Hide the page behind the loader, so the black html background shows at
+   every edge, including under iOS Safari's floating toolbar and behind the
+   status bar, where a fixed element does not reach. */
+html.is-loading body > *:not(.loader):not(.loaderDot){
+    visibility: hidden;
 }
 html.is-loading .navLogo,
 html.is-loading .navToggleButton,
@@ -1106,6 +1113,12 @@ html.is-loading .loader{
 .loaderWord,
 .loaderLetter{
     display: inline-block;
+}
+/* Each letter slides sideways inside its own mask. */
+.loaderLetterMask{
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
 }
 .loaderMarkDot{
     display: inline-block;

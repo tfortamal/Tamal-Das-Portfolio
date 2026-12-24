@@ -2,9 +2,9 @@
 // Loading screen (inspired by the Walbi intro on Awwwards)
 // 1. Black stage. A segmented orange bar fills and a counter runs up as
 //    the real resources arrive: the web fonts and every image on the page.
-//    Meanwhile a giant "TAMAL" wordmark rises from the bottom edge.
-// 2. At 100% the bar segments clear, the letters lift away and the black
-//    stage wipes upwards, revealing the landing page.
+//    Meanwhile giant initials "TD." slide in from the right.
+// 2. At 100% the bar segments clear, the letters slide out to the left and
+//    the black stage wipes off to the left, revealing the landing page.
 // 3. The orange dot after the wordmark flies to the top-right corner and
 //    becomes the menu ball; the headline words slide up.
 // Without GSAP, or with reduced motion, the loader simply fades out.
@@ -37,14 +37,18 @@
   }
 
   // ---- Wordmark: one span per letter, sized to fill the screen width ----
-  const letters = word.textContent.split("").map((ch) => {
+  const text = word.textContent;
+  word.textContent = "";
+  const letters = text.split("").map((ch) => {
+    const m = document.createElement("span");
+    m.className = "loaderLetterMask";
     const l = document.createElement("span");
     l.className = "loaderLetter";
     l.textContent = ch;
+    m.appendChild(l);
+    word.appendChild(m);
     return l;
   });
-  word.textContent = "";
-  letters.forEach((l) => word.appendChild(l));
 
   function fitMark() {
     mark.style.fontSize = "100px";
@@ -61,17 +65,17 @@
   fitMark();
   window.addEventListener("resize", fitMark);
 
-  // Letters rise once Anton is ready (or after 1.2 s, whichever is first),
+  // Letters slide in once Anton is ready (or after 1.2 s, whichever is first),
   // so the wordmark never jumps from a fallback font.
   const antonReady = document.fonts && document.fonts.load
     ? Promise.race([document.fonts.load("1em Anton"), new Promise((r) => setTimeout(r, 1200))])
     : Promise.resolve();
   if (hasGsap && !reduced) {
-    gsap.set(letters, { yPercent: 105 });
+    gsap.set(letters, { xPercent: 105 });
     gsap.set(markDot, { scale: 0 });
     antonReady.then(() => {
       fitMark();
-      gsap.to(letters, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power4.out" });
+      gsap.to(letters, { xPercent: 0, duration: 0.9, stagger: 0.09, ease: "power4.out" });
       gsap.to(markDot, { scale: 1, duration: 0.5, ease: "back.out(2)", delay: 0.45 });
     });
   } else {
@@ -131,8 +135,12 @@
   }
   requestAnimationFrame(tick);
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function setTheme(c) { if (themeMeta) themeMeta.setAttribute("content", c); }
+
   function cleanUp() {
     html.classList.remove("is-loading");
+    setTheme("#FAFAFA");
     window.removeEventListener("resize", fitMark);
     loader.remove();
     dot.remove();
@@ -198,11 +206,13 @@
     // Bar segments drop away from left to right; the counter fades.
     tl.to(".loaderSeg", { scaleY: 0, duration: 0.35, stagger: { amount: 0.3 }, ease: "power2.in" })
       .to(".loaderCount", { opacity: 0, duration: 0.3 }, 0)
-      // Letters lift out of their mask.
-      .to(letters, { yPercent: -105, duration: 0.6, stagger: 0.05, ease: "power3.in" }, 0.15)
-      // The black stage wipes upwards to the landing page.
-      .addLabel("wipe", 0.55)
-      .to(loader, { yPercent: -100, duration: 1.05, ease: "expo.inOut" }, "wipe")
+      // Letters slide out to the left through their masks.
+      .to(letters, { xPercent: -105, duration: 0.6, stagger: 0.08, ease: "power3.in" }, 0.15)
+      // The black stage wipes off to the left, revealing the landing page.
+      .addLabel("wipe", 0.6)
+      .add(() => setTheme("#FAFAFA"), "wipe")
+      .to(loader, { xPercent: -100, duration: 1.05, ease: "expo.inOut" }, "wipe")
+      .set(loader, { display: "none" }, "wipe+=1.05")
       // The dot flies into the menu ball and becomes it.
       .to(dot, {
         left: b.left, top: b.top, width: b.width, height: b.height,
