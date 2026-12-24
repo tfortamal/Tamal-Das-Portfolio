@@ -1,5 +1,6 @@
 /* color pallet */
 :root {
+    --sans: "inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --highlightCol: #ff5900;
     --font: #191919;
     --backGrountCol: #FAFAFA;
@@ -27,12 +28,12 @@
 
 @font-face {
     font-family: "Anton";
-    src: url("../assets/fonts/Anton-Regular.ttf");
+    src: url("../assets/fonts/Anton-Regular.woff2") format("woff2"), url("../assets/fonts/Anton-Regular.ttf") format("truetype");
     font-display: swap;
 }
 @font-face {
     font-family: "Dream";
-    src: url("../assets/fonts/Dream.ttf");
+    src: url("../assets/fonts/Dream.woff2") format("woff2"), url("../assets/fonts/Dream.ttf") format("truetype");
     font-display: swap;
 }
 /* Inter.ttf is a variable font (wght 100-900, opsz 14-32). Declaring the
@@ -40,7 +41,7 @@
    faking bold from the 400 instance, which smeared every heading. */
 @font-face {
     font-family: "inter";
-    src: url("../assets/fonts/Inter.ttf");
+    src: url("../assets/fonts/Inter.woff2") format("woff2"), url("../assets/fonts/Inter.ttf") format("truetype");
     font-weight: 100 900;
     font-display: swap;
 }
@@ -54,7 +55,7 @@
 html, body{
     min-height: 100%;
     width: 100%;
-    font-family: "inter";
+    font-family: var(--sans);
     background-color: var(--backGrountCol);
     color: var(--font);
     overflow-x: hidden;
@@ -105,7 +106,7 @@ section{
     font-size: 1.5rem;
 
     text-decoration: none;
-    font-family: "inter";
+    font-family: var(--sans);
     font-weight: 700;
     color: var(--backGrountCol);
 }
@@ -180,7 +181,7 @@ section{
     will-change: transform;
     transition: letter-spacing 0.31;
     transition: all 0.2s ease-out;
-    font-family: "inter";
+    font-family: var(--sans);
     font-weight: 600;
 }
 .menuItem a{
@@ -217,7 +218,7 @@ section{
 .subNavItem3{ text-align: center; grid-area: subNavItem3; }
 .subNavItem4{ text-align: center; grid-area: subNavItem4; }
 .subNav p{
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 1.25rem;
 }
 .subNav a{
@@ -293,7 +294,7 @@ section{
     font-weight: 600;
     /* font-size: 4.5rem; */
     font-size: clamp(4.5rem, 10vw, 10rem);
-    font-family: "inter";
+    font-family: var(--sans);
     color: var(--font);
     display: inline-block;
     max-width: 8ch;
@@ -304,7 +305,7 @@ section{
     width: fit-content;
     max-width: 40rem;
     justify-self: center;
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 1.5625rem;
     font-weight: 300;
     opacity: 0.95;
@@ -377,7 +378,7 @@ section{
 }
 
 .workSectionTitle{
-    font-family: "inter", Helvetica, Arial, sans-serif;
+    font-family: var(--sans);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 0.95;
@@ -388,7 +389,7 @@ section{
 
 .workSectionSubtitle{
     margin: 0.25rem 0 0 0; /* keep very small gap */
-    font-family: "inter";
+    font-family: var(--sans);
     font-weight: 400;
     font-size: 1.35rem;
     line-height: 1.2;
@@ -515,7 +516,7 @@ section{
 }
 
 .projectHeadline{
-    font-family: "inter";
+    font-family: var(--sans);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.06;
@@ -545,7 +546,7 @@ section{
 }
 
 .metaLabel {
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.09em;
@@ -555,7 +556,7 @@ section{
 }
 
 .metaValue {
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.35;
@@ -568,7 +569,7 @@ section{
 }
 
 .projectLink{
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--highlightCol);
@@ -608,7 +609,7 @@ section{
     border: 0.0625rem solid var(--hairline);
     box-shadow: 0 8px 24px -12px rgba(25, 25, 25, 0.35);
 
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -766,7 +767,7 @@ section{
 .skillsAndExpertiseTitle p,
 .workExperienceTitle p,
 .educationTitle p{
-    font-family: "inter";
+    font-family: var(--sans);
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 0.95;
@@ -782,7 +783,7 @@ section{
 .skill p,
 .experience p,
 .education p{
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 1.05rem;
     line-height: 1.35;
 }
@@ -851,7 +852,7 @@ section{
 /* Sized by height AND width: at 30vh alone, "TOGETHER" ran off the right
    edge of tablets and covered the contact links. */
 .contactTitle{
-    font-family: "Anton";
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
     text-transform: uppercase;
     font-size: min(30vh, 19vw);
     line-height: 0.9;
@@ -872,7 +873,7 @@ section{
     left: 50%;
     transform: translate(-50%, -50%);
     text-transform: uppercase;
-    font-family: "Dream";
+    font-family: "Dream", var(--sans);
     font-size: clamp(0.75rem, 1.05vw, 1.1rem);
     letter-spacing: 0.06em;
     font-weight: 700;
@@ -888,12 +889,12 @@ section{
     position: absolute;
     bottom: max(8vh, 6.5rem);   /* stays above the floating Download CV button */
     padding: 1vh 6vw;
-    font-family: "inter";
+    font-family: var(--sans);
 }
 .info a{
     color: var(--inkSecondary);
     text-decoration: none;
-    font-family: "inter";
+    font-family: var(--sans);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.14em;
@@ -1015,4 +1016,138 @@ section{
     font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
+}
+
+
+/* ===== Loading screen (js/loader.js) =====
+   Dark stage with slow drifting glows, a hairline that fills with light as
+   fonts and images arrive, and a counter. When everything is in, the line
+   collapses into a glowing dot that flies into the menu ball, while the
+   landing page turns flat out of a tilted card (inspired by the Refokus
+   loader on Awwwards). */
+html.is-loading,
+html.is-loading body{
+    overflow: hidden;
+}
+html.is-loading .navLogo,
+html.is-loading .navToggleButton,
+html.is-loading .btn--download,
+html.is-loading .landingSection{
+    opacity: 0;
+}
+
+.loader{
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    color: #f5f5f7;
+    font-family: var(--sans);
+    pointer-events: none;
+}
+html.is-loading .loader{
+    pointer-events: auto;
+}
+.loaderBg{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #07070a;
+}
+.loaderGlow{
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    will-change: transform;
+}
+.loaderGlow--a{
+    left: -20vmax; top: -25vmax;
+    background: radial-gradient(circle, #23308f 0%, transparent 65%);
+    animation: loaderDrift 9s ease-in-out infinite alternate;
+}
+.loaderGlow--b{
+    right: -25vmax; bottom: -30vmax;
+    background: radial-gradient(circle, #4b2a8a 0%, transparent 65%);
+    animation: loaderDrift 11s ease-in-out -4s infinite alternate-reverse;
+}
+.loaderGlow--c{
+    left: 30vw; top: 35vh;
+    width: 40vmax; height: 40vmax;
+    background: radial-gradient(circle, rgba(255, 89, 0, 0.55) 0%, transparent 65%);
+    opacity: 0.35;
+    animation: loaderDrift 13s ease-in-out -2s infinite alternate;
+}
+@keyframes loaderDrift{
+    from{ transform: translate3d(0, 0, 0) scale(1); }
+    to  { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+}
+
+.loaderCenter{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+}
+.loaderLine{
+    position: relative;
+    width: clamp(9rem, 18vw, 15rem);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+}
+.loaderLineFill{
+    position: absolute;
+    left: 0; top: -0.5px;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.35), #ffffff 70%, #ffd9c4);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 22px rgba(160, 170, 255, 0.7), 0 0 44px rgba(255, 120, 40, 0.35);
+}
+.loaderCount{
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    min-width: 4ch;
+    text-align: center;
+}
+
+.loaderDot{
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -0.375rem 0 0 -0.375rem;
+    z-index: 10002;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px #ffffff, 0 0 28px rgba(255, 140, 60, 0.9), 0 0 60px rgba(255, 89, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Headline words slide up from a mask (loader.js wraps each word). */
+.landingHeadline .w{
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+.landingHeadline .wi{
+    display: inline-block;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .loaderGlow{ animation: none; }
 }

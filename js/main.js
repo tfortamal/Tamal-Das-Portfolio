@@ -38,11 +38,7 @@
     window.addEventListener("load", () => ScrollTrigger.refresh());
   }
 
-  // ---- Hero: headline leads, hint follows; gentle scroll parallax ----
-  gsap.timeline({ defaults: { ease: "power2.out" } })
-    .from(".landingHeadline", { y: 18, opacity: 0, duration: 1.1 })
-    .from(".landingCenterHint", { y: 18, opacity: 0, duration: 1.1 }, "-=0.5");
-
+  // ---- Hero: the entrance is played by js/loader.js; gentle scroll parallax ----
   if (typeof ScrollTrigger !== "undefined") {
     // Headline drifts slightly slower than the scroll.
     gsap.to(".landingHeadline", {
