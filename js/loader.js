@@ -139,7 +139,7 @@
   function setTheme(c) { if (themeMeta) themeMeta.setAttribute("content", c); }
 
   function cleanUp() {
-    html.classList.remove("is-loading");
+    html.classList.remove("is-loading", "is-dark-edges");
     setTheme("#FAFAFA");
     window.removeEventListener("resize", fitMark);
     loader.remove();
@@ -149,7 +149,7 @@
 
   // ---- Simple exit: no GSAP or reduced motion ----
   function simpleExit() {
-    html.classList.remove("is-loading");
+    html.classList.remove("is-loading", "is-dark-edges");
     loader.style.transition = "opacity 0.5s ease";
     loader.style.opacity = "0";
     setTimeout(cleanUp, 550);
@@ -191,13 +191,10 @@
     gsap.set(landing, { opacity: 1 });
     if (words.length) gsap.set(words, { yPercent: 110 });
     if (atTop) gsap.set(".landingCenterHint", { opacity: 0, y: 18 });
-    window.scrollTo(0, 0);
-    html.classList.remove("is-loading");
 
     // Swap the wordmark's dot for a fixed copy at the same spot, so it can
     // leave the stage and fly to the menu ball.
     const d = markDot.getBoundingClientRect();
-    const b = ball.getBoundingClientRect();
     gsap.set(dot, { left: d.left, top: d.top, width: d.width, height: d.height, opacity: 1 });
     gsap.set(markDot, { opacity: 0 });
 
@@ -210,12 +207,20 @@
       .to(letters, { xPercent: -105, duration: 0.6, stagger: 0.08, ease: "power3.in" }, 0.15)
       // The black stage wipes off to the left, revealing the landing page.
       .addLabel("wipe", 0.6)
-      .add(() => setTheme("#FAFAFA"), "wipe")
+      // The page appears under the black stage only now; the edges Safari
+      // paints (status bar, under the toolbar) stay black until the wipe
+      // is half-way, then match the page.
+      .add(() => { html.classList.remove("is-loading"); window.scrollTo(0, 0); }, "wipe")
+      .add(() => { html.classList.remove("is-dark-edges"); setTheme("#FAFAFA"); }, "wipe+=0.5")
       .to(loader, { xPercent: -100, duration: 1.05, ease: "expo.inOut" }, "wipe")
       .set(loader, { display: "none" }, "wipe+=1.05")
       // The dot flies into the menu ball and becomes it.
+      // Measured when the flight starts (after the page's scrollbar is back).
       .to(dot, {
-        left: b.left, top: b.top, width: b.width, height: b.height,
+        left: () => ball.getBoundingClientRect().left,
+        top: () => ball.getBoundingClientRect().top,
+        width: () => ball.getBoundingClientRect().width,
+        height: () => ball.getBoundingClientRect().height,
         duration: 1.05, ease: "power3.inOut"
       }, "wipe")
       .set(ballWrap, { opacity: 1 }, "wipe+=1.05")

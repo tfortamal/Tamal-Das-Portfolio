@@ -1026,6 +1026,12 @@ section{
 html.is-loading,
 html.is-loading body{
     overflow: hidden;
+}
+/* Black page background while the loader is up, so Safari paints the
+   status bar area and the strip under its floating toolbar black. Removed
+   half-way through the wipe (loader.js), not before. */
+html.is-dark-edges,
+html.is-dark-edges body{
     background-color: #000000;
 }
 /* Hide the page behind the loader, so the black html background shows at

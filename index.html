@@ -11,14 +11,14 @@
     <script>
         /* Loading screen: hide the page until fonts and images are in. Failsafe:
            if loader.js never runs (blocked script), the page shows after 12 s. */
-        document.documentElement.classList.add("is-loading");
+        document.documentElement.classList.add("is-loading", "is-dark-edges");
         /* Safari tints the status bar with theme-color: black while the
            loader shows, the page colour afterwards (loader.js resets it). */
         document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
         setTimeout(function () {
             var h = document.documentElement;
             if (h.classList.contains("is-loading")) {
-                h.classList.remove("is-loading");
+                h.classList.remove("is-loading", "is-dark-edges");
                 document.querySelector('meta[name="theme-color"]').setAttribute("content", "#FAFAFA");
                 var l = document.getElementById("loader");
                 if (l) l.remove();
