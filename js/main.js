@@ -241,58 +241,44 @@ function setMenuEdges(open) {
     if (meta) meta.setAttribute("content", open ? "#191919" : "#FAFAFA");
 }
 
-// Toggle the navOverlay when ballButton is clicked
+// Menu open/close as one smooth sequence (Tamal, 2026-12-24: the instant
+// dark flip behind the sliding panel looked abrupt).
+// Open: the panel glides in, then the links rise in one after another, and
+// only once the panel fully covers the page do Safari's edges turn dark.
+// Close: edges go light first (the panel still covers everything), the links
+// fade, then the panel glides out.
+const menuReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const menuLinks = gsap.utils.toArray(".menuItem p, .subNav p");
+let menuTl = null;
+
+function openMenu() {
+    if (menuTl) menuTl.kill();
+    isSlidLeft = true;
+    gsap.set(menuLinks, { y: 40, opacity: 0 });
+    menuTl = gsap.timeline()
+        .to("#navOverlay", { x: "0%", duration: menuReduced ? 0.01 : 0.85, ease: "expo.inOut" })
+        .to("#ballButton", { backgroundColor: "#191919", border: "2px solid #ff5900", duration: 0.6, ease: "power2.inOut" }, 0.15)
+        .add(() => setMenuEdges(true))
+        .to(menuLinks, { y: 0, opacity: 1, duration: menuReduced ? 0.01 : 0.7, stagger: 0.06, ease: "power3.out" }, menuReduced ? ">" : 0.45);
+}
+
+function closeMenu() {
+    if (menuTl) menuTl.kill();
+    isSlidLeft = false;
+    setMenuEdges(false);
+    menuTl = gsap.timeline()
+        .to(menuLinks, { y: -24, opacity: 0, duration: menuReduced ? 0.01 : 0.3, stagger: 0.03, ease: "power2.in" })
+        .to("#navOverlay", { x: "100%", duration: menuReduced ? 0.01 : 0.8, ease: "expo.inOut" }, menuReduced ? ">" : 0.15)
+        .to("#ballButton", { backgroundColor: "#ff5900", border: "2px solid #191919", duration: 0.6, ease: "power2.inOut" }, 0.3);
+}
+
 document.getElementById('ballButton').addEventListener('click', function() {
-    if (!isSlidLeft) {
-        gsap.to('#navOverlay', {
-            x: '0%',
-            duration: 0.5
-        });
-        gsap.to("#ballButton", {
-            backgroundColor: "var(--font)",
-            border: "2px solid var(--highlightCol)"
-        });
-        gsap.to(".navLogo a",{
-            duration: 0.5,
-            color: "var(--backGrountCol)"
-        })
-        setMenuEdges(true);
-    } else {
-        gsap.to('#navOverlay', {
-            x: '100%', 
-            duration: 0.5
-        });
-        gsap.to("#ballButton", {
-            backgroundColor: "var(--highlightCol)",
-            border: "2px solid var(--font)"
-        });
-        gsap.to(".navLogo a",{
-            duration: 0.5,
-            color: "var(--backGrountCol)"
-        })
-        setMenuEdges(false);
-    }
-    isSlidLeft = !isSlidLeft;
+    isSlidLeft ? closeMenu() : openMenu();
 });
 
-// Reset navOverlay when a menu item link is clicked
+// Close the menu when a menu item link is clicked
 document.querySelectorAll('.menuItem a').forEach(link => {
-    link.addEventListener('click', function() {
-        gsap.to('#navOverlay', {
-            x: '100%', 
-            duration: 0.5
-        });
-        gsap.to("#ballButton", {
-            backgroundColor: "var(--highlightCol)",
-            border: "2px solid var(--font)"
-        });
-        gsap.to(".navLogo a",{
-            duration: 0.5,
-            color: "var(--backGrountCol)"
-        });
-        isSlidLeft = false;
-        setMenuEdges(false);
-    });
+    link.addEventListener('click', closeMenu);
 });
 
 // Hover effect for ballButton
