@@ -1,26 +1,82 @@
 // ============================================================
-// Loading screen
-// 1. A hairline fills and a counter runs up as the real resources
-//    arrive: the three web fonts and every image on the page.
-// 2. At 100% the counter lifts away and the line collapses into a
-//    dot.
-// 3. The landing page turns flat out of a tilted card while the dark
-//    stage fades, and the headline words slide up from a mask.
-// 4. The dot flies to the top-right corner and becomes the menu ball.
+// Loading screen (inspired by the Walbi intro on Awwwards)
+// 1. Black stage. A segmented orange bar fills and a counter runs up as
+//    the real resources arrive: the web fonts and every image on the page.
+//    Meanwhile a giant "TAMAL" wordmark rises from the bottom edge.
+// 2. At 100% the bar segments clear, the letters lift away and the black
+//    stage wipes upwards, revealing the landing page.
+// 3. The orange dot after the wordmark flies to the top-right corner and
+//    becomes the menu ball; the headline words slide up.
 // Without GSAP, or with reduced motion, the loader simply fades out.
+// Flat colour only: no glows, no shadows.
 // ============================================================
 (function () {
   const html = document.documentElement;
   const loader = document.getElementById("loader");
-  const dot = document.getElementById("loaderDot");
-  const fill = document.getElementById("loaderLineFill");
+  const bar = document.getElementById("loaderBar");
   const num = document.getElementById("loaderNum");
+  const mark = document.getElementById("loaderMark");
+  const word = document.getElementById("loaderWord");
+  const markDot = document.getElementById("loaderMarkDot");
+  const dot = document.getElementById("loaderDot");
   if (!loader) return;
 
   const hasGsap = typeof gsap !== "undefined";
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Opened mid-page (reload while scrolled, or a #section link): no hero intro.
+  // Opened mid-page (reload while scrolled, or a #section link): no headline intro.
   const atTop = window.scrollY < 10 && !location.hash;
+
+  // ---- Segmented bar: about one segment per 22px, 24 to 72 segments ----
+  const segCount = Math.max(24, Math.min(72, Math.round(bar.clientWidth / 22)));
+  const segs = [];
+  for (let i = 0; i < segCount; i++) {
+    const s = document.createElement("span");
+    s.className = "loaderSeg";
+    bar.appendChild(s);
+    segs.push(s);
+  }
+
+  // ---- Wordmark: one span per letter, sized to fill the screen width ----
+  const letters = word.textContent.split("").map((ch) => {
+    const l = document.createElement("span");
+    l.className = "loaderLetter";
+    l.textContent = ch;
+    return l;
+  });
+  word.textContent = "";
+  letters.forEach((l) => word.appendChild(l));
+
+  function fitMark() {
+    mark.style.fontSize = "100px";
+    // Text width from the first letter to the end of the dot. offset* values
+    // ignore transforms, so this is right even while letters are animating.
+    const natural = markDot.offsetLeft + markDot.offsetWidth - word.offsetLeft;
+    const avail = mark.clientWidth;
+    // Fill the width, but never more than ~60% of the visible height
+    // (landscape phones).
+    const byWidth = (100 * avail) / natural;
+    const byHeight = (window.innerHeight * 0.6) / 0.92;
+    mark.style.fontSize = Math.floor(Math.min(byWidth, byHeight)) + "px";
+  }
+  fitMark();
+  window.addEventListener("resize", fitMark);
+
+  // Letters rise once Anton is ready (or after 1.2 s, whichever is first),
+  // so the wordmark never jumps from a fallback font.
+  const antonReady = document.fonts && document.fonts.load
+    ? Promise.race([document.fonts.load("1em Anton"), new Promise((r) => setTimeout(r, 1200))])
+    : Promise.resolve();
+  if (hasGsap && !reduced) {
+    gsap.set(letters, { yPercent: 105 });
+    gsap.set(markDot, { scale: 0 });
+    antonReady.then(() => {
+      fitMark();
+      gsap.to(letters, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power4.out" });
+      gsap.to(markDot, { scale: 1, duration: 0.5, ease: "back.out(2)", delay: 0.45 });
+    });
+  } else {
+    antonReady.then(fitMark);
+  }
 
   // ---- Resources to wait for ----
   const tasks = [];
@@ -40,10 +96,11 @@
   let done = 0;
   tasks.forEach((t) => t.then(() => { done++; }));
 
-  const MIN_TIME = 1.3;   // seconds: long enough for the line to read as intentional
+  const MIN_TIME = 1.6;   // seconds: enough for the wordmark to finish rising
   const MAX_TIME = 8;     // seconds: slow connection, show the page anyway
   const start = performance.now();
   let shown = 0;
+  let lit = 0;
   let finished = false;
 
   function target() {
@@ -54,7 +111,9 @@
   }
 
   function render() {
-    fill.style.transform = "scaleX(" + shown + ")";
+    const on = Math.round(shown * segCount);
+    for (let i = lit; i < on; i++) segs[i].classList.add("is-on");
+    lit = Math.max(lit, on);
     num.textContent = Math.round(shown * 100);
   }
 
@@ -65,7 +124,7 @@
     render();
     if (shown >= 1) {
       finished = true;
-      reveal();
+      antonReady.then(() => setTimeout(reveal, 250));
     } else {
       requestAnimationFrame(tick);
     }
@@ -74,6 +133,7 @@
 
   function cleanUp() {
     html.classList.remove("is-loading");
+    window.removeEventListener("resize", fitMark);
     loader.remove();
     dot.remove();
     if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
@@ -117,48 +177,44 @@
     const fadeIns = [".navLogo", ".btn--download"];
     const words = atTop ? splitHeadline(document.querySelector(".landingHeadline")) : [];
 
-    // From here GSAP owns the visibility of everything the CSS hid.
-    gsap.set([landing, ballWrap].concat(fadeIns), { opacity: 0 });
-    html.classList.remove("is-loading");
+    // From here GSAP owns the visibility of everything the CSS hid. The
+    // landing page sits fully drawn under the black stage, ready to be wiped to.
+    gsap.set([ballWrap].concat(fadeIns), { opacity: 0 });
+    gsap.set(landing, { opacity: 1 });
+    if (words.length) gsap.set(words, { yPercent: 110 });
+    if (atTop) gsap.set(".landingCenterHint", { opacity: 0, y: 18 });
     window.scrollTo(0, 0);
+    html.classList.remove("is-loading");
+
+    // Swap the wordmark's dot for a fixed copy at the same spot, so it can
+    // leave the stage and fly to the menu ball.
+    const d = markDot.getBoundingClientRect();
+    const b = ball.getBoundingClientRect();
+    gsap.set(dot, { left: d.left, top: d.top, width: d.width, height: d.height, opacity: 1 });
+    gsap.set(markDot, { opacity: 0 });
 
     const tl = gsap.timeline({ onComplete: cleanUp });
 
-    // Counter lifts away, line collapses into the dot.
-    tl.to(".loaderCount", { y: -16, opacity: 0, duration: 0.45, ease: "power2.in" })
-      .to(".loaderLine", { scaleX: 0, duration: 0.5, ease: "power3.inOut" }, "-=0.15")
-      .fromTo(dot, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.4, duration: 0.35, ease: "power2.out" }, "-=0.25")
-      .to(dot, { scale: 1, duration: 0.25, ease: "power2.inOut" });
+    // Bar segments drop away from left to right; the counter fades.
+    tl.to(".loaderSeg", { scaleY: 0, duration: 0.35, stagger: { amount: 0.3 }, ease: "power2.in" })
+      .to(".loaderCount", { opacity: 0, duration: 0.3 }, 0)
+      // Letters lift out of their mask.
+      .to(letters, { yPercent: -105, duration: 0.6, stagger: 0.05, ease: "power3.in" }, 0.15)
+      // The black stage wipes upwards to the landing page.
+      .addLabel("wipe", 0.55)
+      .to(loader, { yPercent: -100, duration: 1.05, ease: "expo.inOut" }, "wipe")
+      // The dot flies into the menu ball and becomes it.
+      .to(dot, {
+        left: b.left, top: b.top, width: b.width, height: b.height,
+        duration: 1.05, ease: "power3.inOut"
+      }, "wipe")
+      .set(ballWrap, { opacity: 1 }, "wipe+=1.05")
+      .to(dot, { opacity: 0, duration: 0.12 }, "wipe+=1.05");
 
     if (atTop) {
-      // Landing page turns flat out of a tilted card above the dark stage.
-      tl.set(landing, { zIndex: 10001, backgroundColor: "var(--backGrountCol)", transformOrigin: "50% 50%" })
-        .fromTo(landing,
-          { opacity: 1, rotate: -16, skewX: 14, scaleX: 0.42, scaleY: 0.18, borderRadius: 28 },
-          { rotate: 0, skewX: 0, scaleX: 1, scaleY: 1, borderRadius: 0,
-            duration: 1.25, ease: "expo.inOut" }, "-=0.1")
-        .addLabel("cardDone")
-        .to(".loaderBg", { opacity: 0, duration: 0.5 }, "cardDone-=0.45")
-        .from(words, { yPercent: 110, duration: 0.9, stagger: 0.045, ease: "power4.out" }, "cardDone-=0.8")
-        .from(".landingCenterHint", { y: 18, opacity: 0, duration: 0.8, ease: "power2.out" }, "-=0.6");
-    } else {
-      tl.set(landing, { opacity: 1 })
-        .to(".loaderBg", { opacity: 0, duration: 0.6 }, "-=0.1");
+      tl.to(words, { yPercent: 0, duration: 0.9, stagger: 0.045, ease: "power4.out" }, "wipe+=0.55")
+        .to(".landingCenterHint", { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, "wipe+=1.1");
     }
-
-    // Dot flies into the menu ball and becomes it. The ball sits in the
-    // fixed nav, so its position can be measured before the flight.
-    const r = ball.getBoundingClientRect();
-    const size = r.width;
-    tl.addLabel("fly", atTop ? "cardDone-=0.5" : ">")
-      .to(dot, {
-        left: r.left + r.width / 2, top: r.top + r.height / 2,
-        width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2,
-        scale: 1, duration: 0.9, ease: "power3.inOut"
-      }, "fly")
-      .set(ballWrap, { opacity: 1 }, "fly+=0.9")
-      .to(dot, { opacity: 0, duration: 0.15 }, "fly+=0.9")
-      .to(fadeIns, { opacity: 1, duration: 0.6, ease: "power2.out" }, "fly+=0.7")
-      .set(landing, { clearProps: "zIndex,backgroundColor,transform,borderRadius,transformOrigin" });
+    tl.to(fadeIns, { opacity: 1, duration: 0.6, ease: "power2.out" }, "wipe+=1");
   }
 })();

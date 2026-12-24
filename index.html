@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tamal's Portfolio</title>
     <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <meta name="theme-color" content="#000000">
     <script>
@@ -23,13 +24,16 @@
     <noscript><style>.loader, .loaderDot { display: none !important; }</style></noscript>
 </head>
 <body>
-    <!-- Loading screen: a line fills as fonts and images arrive, then
-         shrinks into a dot that becomes the menu ball (js/loader.js). -->
+    <!-- Loading screen (js/loader.js): a segmented orange bar fills as fonts and
+         images arrive while a giant wordmark rises; then the black screen wipes
+         up and the orange dot flies into the menu ball. -->
     <div class="loader" id="loader" aria-hidden="true">
-        <div class="loaderBg"></div>
-        <div class="loaderCenter">
-            <div class="loaderLine"><span class="loaderLineFill" id="loaderLineFill"></span></div>
-            <p class="loaderCount"><span id="loaderNum">0</span>%</p>
+        <div class="loaderInner">
+            <div class="loaderTop">
+                <div class="loaderBar" id="loaderBar"></div>
+                <p class="loaderCount"><span id="loaderNum">0</span>%</p>
+            </div>
+            <div class="loaderMark" id="loaderMark"><span class="loaderWord" id="loaderWord">TAMAL</span><span class="loaderMarkDot" id="loaderMarkDot"></span></div>
         </div>
     </div>
     <span class="loaderDot" id="loaderDot" aria-hidden="true"></span>
