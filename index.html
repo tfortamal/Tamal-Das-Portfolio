@@ -6,7 +6,7 @@
     <title>Tamal's Portfolio</title>
     <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#00221F">
     <script>
         /* Loading screen: hide the page until fonts and images are in. Failsafe:
            if loader.js never runs (blocked script), the page shows after 12 s. */
@@ -23,14 +23,10 @@
     <noscript><style>.loader, .loaderDot { display: none !important; }</style></noscript>
 </head>
 <body>
-    <!-- Loading screen: a glowing line fills as fonts and images arrive, then
+    <!-- Loading screen: a line fills as fonts and images arrive, then
          shrinks into a dot that becomes the menu ball (js/loader.js). -->
     <div class="loader" id="loader" aria-hidden="true">
-        <div class="loaderBg">
-            <span class="loaderGlow loaderGlow--a"></span>
-            <span class="loaderGlow loaderGlow--b"></span>
-            <span class="loaderGlow loaderGlow--c"></span>
-        </div>
+        <div class="loaderBg"></div>
         <div class="loaderCenter">
             <div class="loaderLine"><span class="loaderLineFill" id="loaderLineFill"></span></div>
             <p class="loaderCount"><span id="loaderNum">0</span>%</p>

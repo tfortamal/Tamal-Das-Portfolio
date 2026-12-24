@@ -3,7 +3,7 @@
 // 1. A hairline fills and a counter runs up as the real resources
 //    arrive: the three web fonts and every image on the page.
 // 2. At 100% the counter lifts away and the line collapses into a
-//    glowing dot.
+//    dot.
 // 3. The landing page turns flat out of a tilted card while the dark
 //    stage fades, and the headline words slide up from a mask.
 // 4. The dot flies to the top-right corner and becomes the menu ball.
@@ -134,10 +134,8 @@
       // Landing page turns flat out of a tilted card above the dark stage.
       tl.set(landing, { zIndex: 10001, backgroundColor: "var(--backGrountCol)", transformOrigin: "50% 50%" })
         .fromTo(landing,
-          { opacity: 1, rotate: -16, skewX: 14, scaleX: 0.42, scaleY: 0.18, borderRadius: 28,
-            boxShadow: "0 0 0 1px rgba(255,255,255,0.25), 0 0 80px rgba(120,130,255,0.55)" },
+          { opacity: 1, rotate: -16, skewX: 14, scaleX: 0.42, scaleY: 0.18, borderRadius: 28 },
           { rotate: 0, skewX: 0, scaleX: 1, scaleY: 1, borderRadius: 0,
-            boxShadow: "0 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(120,130,255,0)",
             duration: 1.25, ease: "expo.inOut" }, "-=0.1")
         .addLabel("cardDone")
         .to(".loaderBg", { opacity: 0, duration: 0.5 }, "cardDone-=0.45")
@@ -158,12 +156,9 @@
         width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2,
         scale: 1, duration: 0.9, ease: "power3.inOut"
       }, "fly")
-      // Turns orange first so it stays visible over the light page.
-      .to(dot, { backgroundColor: "#ff5900", boxShadow: "0 0 6px #ff5900, 0 0 22px rgba(255,89,0,0.7), 0 0 0 rgba(255,89,0,0)", duration: 0.3 }, "fly-=0.3")
-      .to(dot, { boxShadow: "0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent", duration: 0.3 }, "fly+=0.6")
       .set(ballWrap, { opacity: 1 }, "fly+=0.9")
       .to(dot, { opacity: 0, duration: 0.15 }, "fly+=0.9")
       .to(fadeIns, { opacity: 1, duration: 0.6, ease: "power2.out" }, "fly+=0.7")
-      .set(landing, { clearProps: "zIndex,backgroundColor,transform,borderRadius,boxShadow,transformOrigin" });
+      .set(landing, { clearProps: "zIndex,backgroundColor,transform,borderRadius,transformOrigin" });
   }
 })();

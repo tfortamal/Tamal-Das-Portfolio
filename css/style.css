@@ -1,19 +1,20 @@
 /* color pallet */
 :root {
     --sans: "inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --highlightCol: #ff5900;
-    --font: #191919;
-    --backGrountCol: #FAFAFA;
+    --highlightCol: #00D991;   /* Caribbean Green */
+    --font: #00221F;           /* Dark Green */
+    --backGrountCol: #E8E8E8;  /* Platinum */
+    --black: #000000;
 
-    --inkSecondary: #6e6e73;
-    --inkSubdued: #86868b;
-    --panelCol: #E8F1F5;       /* pale rounded panel surface */
-    --hairline: rgba(25, 25, 25, 0.14);
+    --inkSecondary: rgba(0, 34, 31, 0.68);
+    --inkSubdued: rgba(0, 34, 31, 0.52);
+    --panelCol: #E8E8E8;       /* pale rounded panel surface */
+    --hairline: rgba(0, 34, 31, 0.14);
 
     /* Graph-paper grid background, 88px pitch. Line color is set directly
        (not via CSS opacity) so the pattern is actually visible without
        fading the page content that sits on top of these backgrounds. */
-    --gridPattern: repeating-linear-gradient(0deg, transparent, transparent 43px, #f2f2f2 43px, #f2f2f2 44px, transparent 44px, transparent 87px, #f2f2f2 87px, #f2f2f2 88px), repeating-linear-gradient(90deg, transparent, transparent 43px, #f2f2f2 43px, #f2f2f2 44px, transparent 44px, transparent 87px, #f2f2f2 87px, #f2f2f2 88px), radial-gradient(circle at 44px 44px, #f2f2f2 3.52px, transparent 4.02px), radial-gradient(circle at 0px 0px, #f2f2f2 2.64px, transparent 3.14px), radial-gradient(circle at 88px 0px, #f2f2f2 2.64px, transparent 3.14px), radial-gradient(circle at 0px 88px, #f2f2f2 2.64px, transparent 3.14px), radial-gradient(circle at 88px 88px, #f2f2f2 2.64px, transparent 3.14px);
+    --gridPattern: repeating-linear-gradient(0deg, transparent, transparent 43px, #dadcdb 43px, #dadcdb 44px, transparent 44px, transparent 87px, #dadcdb 87px, #dadcdb 88px), repeating-linear-gradient(90deg, transparent, transparent 43px, #dadcdb 43px, #dadcdb 44px, transparent 44px, transparent 87px, #dadcdb 87px, #dadcdb 88px), radial-gradient(circle at 44px 44px, #dadcdb 3.52px, transparent 4.02px), radial-gradient(circle at 0px 0px, #dadcdb 2.64px, transparent 3.14px), radial-gradient(circle at 88px 0px, #dadcdb 2.64px, transparent 3.14px), radial-gradient(circle at 0px 88px, #dadcdb 2.64px, transparent 3.14px), radial-gradient(circle at 88px 88px, #dadcdb 2.64px, transparent 3.14px);
     --gridSize: 88px 88px;
 
     --radius-control: 0.75rem;  /* 12px */
@@ -67,7 +68,7 @@ html, body{
 
 ::selection{
     background: var(--highlightCol);
-    color: #ffffff;
+    color: var(--font);
 }
 
 a:focus-visible,
@@ -351,6 +352,8 @@ section{
     height: var(--inline-icon-size);
     margin-left: 0.5rem;
     vertical-align: middle;
+    /* The icon is an orange SVG from another site; shift it to Caribbean Green. */
+    filter: hue-rotate(140deg) saturate(1.1) brightness(1.2);
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -424,12 +427,12 @@ section{
     border-radius: var(--radius-panel);
     overflow: hidden;
     will-change: transform;
-    background-color: #111111;
+    background-color: #00221F;
     /* Hairline edge + soft lift instead of a white border that vanished
        against the light page. */
     box-shadow:
-        0 0 0 1px rgba(25, 25, 25, 0.06),
-        0 22px 44px -24px rgba(25, 25, 25, 0.45);
+        0 0 0 1px rgba(0, 34, 31, 0.06),
+        0 22px 44px -24px rgba(0, 34, 31, 0.45);
 }
 
 /* Thin light-catching edge along the top of the card. */
@@ -440,7 +443,7 @@ section{
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    background: linear-gradient(90deg, transparent, rgba(232, 232, 232, 0.85), transparent);
     pointer-events: none;
     z-index: 3;
 }
@@ -469,8 +472,8 @@ section{
     position: absolute;
     inset: 0;
     background: linear-gradient(to top,
-        rgba(10, 10, 10, 0.35) 0%,
-        rgba(10, 10, 10, 0.12) 45%,
+        rgba(0, 34, 31, 0.35) 0%,
+        rgba(0, 34, 31, 0.12) 45%,
         transparent 70%);
     pointer-events: none;
 }
@@ -485,7 +488,7 @@ section{
     grid-template-rows: auto 1fr;
     padding: 1.5rem 1.4rem 1.4rem 1.4rem;
     gap: 1rem;
-    color: #ffffff;
+    color: #E8E8E8;
     isolation: isolate;
 }
 
@@ -502,10 +505,10 @@ section{
     backdrop-filter: blur(22px) saturate(140%);
     -webkit-backdrop-filter: blur(22px) saturate(140%);
     background: linear-gradient(to top,
-        rgba(10, 10, 10, 0.86) 0%,
-        rgba(10, 10, 10, 0.72) 55%,
-        rgba(10, 10, 10, 0.35) 82%,
-        rgba(10, 10, 10, 0) 100%);
+        rgba(0, 34, 31, 0.86) 0%,
+        rgba(0, 34, 31, 0.72) 55%,
+        rgba(0, 34, 31, 0.35) 82%,
+        rgba(0, 34, 31, 0) 100%);
     -webkit-mask-image: linear-gradient(to top, black 0%, black 72%, transparent 100%);
     mask-image: linear-gradient(to top, black 0%, black 72%, transparent 100%);
     pointer-events: none;
@@ -521,11 +524,10 @@ section{
     letter-spacing: -0.02em;
     line-height: 1.06;
     margin: 0;
-    color: #ffffff;
+    color: #E8E8E8;
     font-size: 1.75rem;
     font-size: clamp(1.45rem, 1.75vw, 2rem);
     text-wrap: balance;
-    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.3);
 }
 
 /* Details stacked, with the link on its own row: the old side-by-side
@@ -537,7 +539,7 @@ section{
     gap: 1rem;
     align-items: end;
     padding-top: 1rem;
-    border-top: 0.0625rem solid rgba(255, 255, 255, 0.18);
+    border-top: 0.0625rem solid rgba(232, 232, 232, 0.18);
 }
 
 .projectMeta{
@@ -551,7 +553,7 @@ section{
     font-weight: 500;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(232, 232, 232, 0.6);
     margin-bottom: 0.2rem;
 }
 
@@ -560,7 +562,7 @@ section{
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.35;
-    color: rgba(255, 255, 255, 0.96);
+    color: #E8E8E8;
 }
 
 .projectView{
@@ -577,7 +579,7 @@ section{
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.35);
+    border-bottom: 0.0625rem solid rgba(232, 232, 232, 0.35);
     padding-bottom: 0.25rem;
     transition: border-color 180ms ease;
 }
@@ -604,10 +606,10 @@ section{
     padding: 0.9rem 1.15rem;
     border-radius: var(--radius-control);
 
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(232, 232, 232, 0.92);
     color: var(--font);
     border: 0.0625rem solid var(--hairline);
-    box-shadow: 0 8px 24px -12px rgba(25, 25, 25, 0.35);
+    box-shadow: 0 8px 24px -12px rgba(0, 34, 31, 0.35);
 
     font-family: var(--sans);
     font-size: 0.95rem;
@@ -625,9 +627,9 @@ section{
 .btn:hover{
     transform: translateY(-2px);
     background: var(--highlightCol);
-    color: var(--backGrountCol);
-    border-color: rgba(255, 89, 0, 0.55);
-    box-shadow: 0 8px 20px rgba(29, 29, 29, 0.15);
+    color: var(--font);
+    border-color: var(--highlightCol);
+    box-shadow: 0 8px 20px rgba(0, 34, 31, 0.15);
 }
 
 .btn:active{
@@ -636,7 +638,7 @@ section{
 
 .btn:focus-visible{
     outline: none;
-    box-shadow: 0 0 0 4px rgba(255, 89, 0, 0.25);
+    box-shadow: 0 0 0 3px var(--highlightCol);
 }
 
 /* Responsive: stack image above info */
@@ -750,8 +752,8 @@ section{
     /* Resting/end state is black — the fade in from the light background
        above is a scroll-scrubbed GSAP tween (see main.js) so the change
        happens gradually as you scroll in, not as a hard cut. */
-    background-color: #000000;
-    color: #ffffff;
+    background-color: var(--font);   /* Dark Green */
+    color: var(--backGrountCol);
     display: flex;
     align-items: center;
 }
@@ -801,10 +803,10 @@ section{
 }
 .skill{
     padding: 0.95rem 0;
-    border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.16);
+    border-bottom: 0.0625rem solid rgba(232, 232, 232, 0.16);
 }
 .skill p{
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(232, 232, 232, 0.92);
 }
 @media (max-width: 900px){
     .skills{ grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.75rem; }
@@ -821,7 +823,7 @@ section{
 .hrSkill hr,
 .experienceHr hr{
     border: none;
-    border-top: 0.0625rem solid rgba(255, 255, 255, 0.2);
+    border-top: 0.0625rem solid rgba(232, 232, 232, 0.2);
     margin: 0.85rem 0;
 }
 
@@ -862,7 +864,7 @@ section{
    which was about 4px tall on a phone. */
 .hireButton{
     background-color: var(--highlightCol);
-    color: var(--backGrountCol);
+    color: var(--font);
     border: 2px var(--font) solid;
     width: clamp(6.5rem, 15vw, 15rem);
     height: clamp(6.5rem, 15vw, 15rem);
@@ -939,7 +941,7 @@ section{
 
 .experience p:last-child,
 .education p:last-child{
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(232, 232, 232, 0.6);
     white-space: nowrap;           /* dates no longer break as "June / 2026" on phones */
     font-variant-numeric: tabular-nums;
 }
@@ -1020,11 +1022,11 @@ section{
 
 
 /* ===== Loading screen (js/loader.js) =====
-   Dark stage with slow drifting glows, a hairline that fills with light as
-   fonts and images arrive, and a counter. When everything is in, the line
-   collapses into a glowing dot that flies into the menu ball, while the
-   landing page turns flat out of a tilted card (inspired by the Refokus
-   loader on Awwwards). */
+   Flat Dark Green stage, a hairline that fills in Caribbean Green as fonts
+   and images arrive, and a counter. When everything is in, the line
+   collapses into a dot that flies into the menu ball, while the landing
+   page turns flat out of a tilted card (inspired by the Refokus loader on
+   Awwwards). No glows: flat colour only. */
 html.is-loading,
 html.is-loading body{
     overflow: hidden;
@@ -1042,7 +1044,7 @@ html.is-loading .landingSection{
     z-index: 10000;
     display: grid;
     place-items: center;
-    color: #f5f5f7;
+    color: var(--backGrountCol);
     font-family: var(--sans);
     pointer-events: none;
 }
@@ -1052,38 +1054,7 @@ html.is-loading .loader{
 .loaderBg{
     position: absolute;
     inset: 0;
-    overflow: hidden;
-    background: #07070a;
-}
-.loaderGlow{
-    position: absolute;
-    width: 70vmax;
-    height: 70vmax;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.55;
-    will-change: transform;
-}
-.loaderGlow--a{
-    left: -20vmax; top: -25vmax;
-    background: radial-gradient(circle, #23308f 0%, transparent 65%);
-    animation: loaderDrift 9s ease-in-out infinite alternate;
-}
-.loaderGlow--b{
-    right: -25vmax; bottom: -30vmax;
-    background: radial-gradient(circle, #4b2a8a 0%, transparent 65%);
-    animation: loaderDrift 11s ease-in-out -4s infinite alternate-reverse;
-}
-.loaderGlow--c{
-    left: 30vw; top: 35vh;
-    width: 40vmax; height: 40vmax;
-    background: radial-gradient(circle, rgba(255, 89, 0, 0.55) 0%, transparent 65%);
-    opacity: 0.35;
-    animation: loaderDrift 13s ease-in-out -2s infinite alternate;
-}
-@keyframes loaderDrift{
-    from{ transform: translate3d(0, 0, 0) scale(1); }
-    to  { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+    background: var(--font);   /* Dark Green */
 }
 
 .loaderCenter{
@@ -1096,19 +1067,15 @@ html.is-loading .loader{
 .loaderLine{
     position: relative;
     width: clamp(9rem, 18vw, 15rem);
-    height: 1px;
-    background: rgba(255, 255, 255, 0.14);
+    height: 2px;
+    background: rgba(232, 232, 232, 0.18);
 }
 .loaderLineFill{
     position: absolute;
-    left: 0; top: -0.5px;
-    height: 2px;
-    width: 100%;
+    inset: 0;
     transform: scaleX(0);
     transform-origin: left center;
-    border-radius: 2px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.35), #ffffff 70%, #ffd9c4);
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 22px rgba(160, 170, 255, 0.7), 0 0 44px rgba(255, 120, 40, 0.35);
+    background: var(--highlightCol);
 }
 .loaderCount{
     font-size: clamp(2.75rem, 5vw, 4.25rem);
@@ -1129,8 +1096,8 @@ html.is-loading .loader{
     margin: -0.375rem 0 0 -0.375rem;
     z-index: 10002;
     border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px #ffffff, 0 0 28px rgba(255, 140, 60, 0.9), 0 0 60px rgba(255, 89, 0, 0.6);
+    background: var(--highlightCol);
+    border: 2px solid var(--font);
     opacity: 0;
     pointer-events: none;
 }
@@ -1148,6 +1115,3 @@ html.is-loading .loader{
     will-change: transform;
 }
 
-@media (prefers-reduced-motion: reduce){
-    .loaderGlow{ animation: none; }
-}
