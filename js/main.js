@@ -233,6 +233,14 @@
 
 let isSlidLeft = false;
 
+// While the dark menu panel is open, iOS Safari's status bar area and the
+// strip under its toolbar should be dark too (page background + theme-color).
+function setMenuEdges(open) {
+    document.documentElement.classList.toggle("is-menu-open", open);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", open ? "#191919" : "#FAFAFA");
+}
+
 // Toggle the navOverlay when ballButton is clicked
 document.getElementById('ballButton').addEventListener('click', function() {
     if (!isSlidLeft) {
@@ -246,8 +254,9 @@ document.getElementById('ballButton').addEventListener('click', function() {
         });
         gsap.to(".navLogo a",{
             duration: 0.5,
-            color: "var(--font)"
+            color: "var(--backGrountCol)"
         })
+        setMenuEdges(true);
     } else {
         gsap.to('#navOverlay', {
             x: '100%', 
@@ -261,6 +270,7 @@ document.getElementById('ballButton').addEventListener('click', function() {
             duration: 0.5,
             color: "var(--backGrountCol)"
         })
+        setMenuEdges(false);
     }
     isSlidLeft = !isSlidLeft;
 });
@@ -281,6 +291,7 @@ document.querySelectorAll('.menuItem a').forEach(link => {
             color: "var(--backGrountCol)"
         });
         isSlidLeft = false;
+        setMenuEdges(false);
     });
 });
 

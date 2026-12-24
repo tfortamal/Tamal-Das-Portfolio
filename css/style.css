@@ -138,13 +138,15 @@ section{
     cursor: pointer;
 }
 
-/* ===== Nav overlay (UNCHANGED) ===== */
+/* ===== Nav overlay =====
+   Dark panel with light text for contrast (Tamal, 2026-12-24). 100lvh so
+   it also covers the area under iOS Safari's floating toolbar. */
 .navOverlay{
     width: 100vw;
     height: 100vh;
-    height: 100dvh; /* iOS Safari: 100vh overshoots when the address bar is showing */
-    background-color: var(--backGrountCol);
-    color: var(--font);
+    height: 100lvh;
+    background-color: var(--font);
+    color: var(--backGrountCol);
     position: fixed;
     z-index: 100;
     transform: translateX(100vw);
@@ -173,7 +175,7 @@ section{
     cursor: pointer;
 }
 .menuItem p{
-    color: var(--font);
+    color: var(--backGrountCol);
     position: relative;
     text-align: center;
     font-size: 12vw;
@@ -185,7 +187,7 @@ section{
     font-weight: 600;
 }
 .menuItem a{
-    color: var(--font);
+    color: var(--backGrountCol);
     text-decoration: none;
 }
 .menuItem p:hover{
@@ -222,7 +224,7 @@ section{
     font-size: 1.25rem;
 }
 .subNav a{
-    color: var(--font);
+    color: var(--backGrountCol);
     text-decoration: none;
     transition: color 180ms ease;
 }
@@ -1033,6 +1035,11 @@ html.is-loading body{
 html.is-dark-edges,
 html.is-dark-edges body{
     background-color: #000000;
+}
+/* Menu open: Safari's status bar area and toolbar strip match the panel. */
+html.is-menu-open,
+html.is-menu-open body{
+    background-color: var(--font);
 }
 /* Hide the page behind the loader, so the black html background shows at
    every edge, including under iOS Safari's floating toolbar and behind the
