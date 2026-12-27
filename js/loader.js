@@ -75,8 +75,8 @@
     gsap.set(markDot, { scale: 0 });
     antonReady.then(() => {
       fitMark();
-      gsap.to(letters, { xPercent: 0, duration: 0.9, stagger: 0.09, ease: "power4.out" });
-      gsap.to(markDot, { scale: 1, duration: 0.5, ease: "back.out(2)", delay: 0.45 });
+      gsap.to(letters, { xPercent: 0, duration: 0.65, stagger: 0.06, ease: "power4.out" });
+      gsap.to(markDot, { scale: 1, duration: 0.5, ease: "back.out(2)", delay: 0.3 });
     });
   } else {
     antonReady.then(fitMark);
@@ -100,7 +100,7 @@
   let done = 0;
   tasks.forEach((t) => t.then(() => { done++; }));
 
-  const MIN_TIME = 1.6;   // seconds: enough for the wordmark to finish rising
+  const MIN_TIME = 1.0;   // seconds: enough for the wordmark to finish rising
   const MAX_TIME = 8;     // seconds: slow connection, show the page anyway
   const start = performance.now();
   let shown = 0;
@@ -123,12 +123,12 @@
 
   function tick() {
     if (finished) return;
-    shown += (target() - shown) * 0.12;
+    shown += (target() - shown) * 0.2;
     if (target() >= 1 && shown > 0.995) shown = 1;
     render();
     if (shown >= 1) {
       finished = true;
-      antonReady.then(() => setTimeout(reveal, 250));
+      antonReady.then(() => setTimeout(reveal, 100));
     } else {
       requestAnimationFrame(tick);
     }
@@ -198,7 +198,9 @@
     gsap.set(dot, { left: d.left, top: d.top, width: d.width, height: d.height, opacity: 1 });
     gsap.set(markDot, { opacity: 0 });
 
+    // timeScale > 1 plays the whole exit faster without changing its order.
     const tl = gsap.timeline({ onComplete: cleanUp });
+    tl.timeScale(1.35);
 
     // Bar segments drop away from left to right; the counter fades.
     tl.to(".loaderSeg", { scaleY: 0, duration: 0.35, stagger: { amount: 0.3 }, ease: "power2.in" })
