@@ -247,6 +247,21 @@ function setMenuEdges(open) {
 // only once the panel fully covers the page do Safari's edges turn dark.
 // Close: edges go light first (the panel still covers everything), the links
 // fade, then the panel glides out.
+// Page scroll is frozen while the menu is open (Tamal, 2027-01-02). Done by
+// blocking wheel, touch and scroll keys instead of overflow:hidden, so the
+// layout and the ScrollTrigger measurements do not change under the panel.
+const scrollKeys = new Set([" ", "PageUp", "PageDown", "End", "Home", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+function blockScroll(e) {
+    if (e.type === "keydown" && (!scrollKeys.has(e.key) || e.target.closest("input, textarea, [contenteditable]"))) return;
+    e.preventDefault();
+}
+function lockScroll(on) {
+    const method = on ? "addEventListener" : "removeEventListener";
+    window[method]("wheel", blockScroll, { passive: false });
+    window[method]("touchmove", blockScroll, { passive: false });
+    window[method]("keydown", blockScroll);
+}
+
 const menuReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const menuLinks = gsap.utils.toArray(".menuItem p, .subNav p");
 let menuTl = null;
@@ -254,6 +269,7 @@ let menuTl = null;
 function openMenu() {
     if (menuTl) menuTl.kill();
     isSlidLeft = true;
+    lockScroll(true);
     gsap.set(menuLinks, { y: 40, opacity: 0 });
     menuTl = gsap.timeline()
         .to("#navOverlay", { x: "0%", duration: menuReduced ? 0.01 : 0.85, ease: "expo.inOut" })
@@ -265,6 +281,7 @@ function openMenu() {
 function closeMenu() {
     if (menuTl) menuTl.kill();
     isSlidLeft = false;
+    lockScroll(false);
     setMenuEdges(false);
     menuTl = gsap.timeline()
         .to(menuLinks, { y: -24, opacity: 0, duration: menuReduced ? 0.01 : 0.3, stagger: 0.03, ease: "power2.in" })
